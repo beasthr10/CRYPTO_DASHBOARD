@@ -1,13 +1,14 @@
 import sys
 import os
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..","..")))
+from config.db_config import DB_CONFIG
 
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 import pandas as pd
 from sqlalchemy import create_engine
 import glob
 
-from config.db_config import DB_CONFIG
 
 
 #Retriving the file from the Processed data(Clean)
@@ -24,8 +25,8 @@ def load_data():
     engine = create_engine(connection_string)
 
     df.to_sql(
-        "crypto_prices",engine,if_exists="append",index=False
-    )
+        "crypto_prices",engine,if_exists="append",index=False,method="multi")
+
     print("Data loaded to data base successfully")
 
 if __name__ =="__main__":

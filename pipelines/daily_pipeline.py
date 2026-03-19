@@ -6,7 +6,8 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__),"..")))
 
 
 
-from src.ingestion.fetch_crypto_api import main as fetch_data
+from src.ingestion.fetch_coinGecko import main as fetch_coinGecko_data
+from src.ingestion.fetch_dexscreener import main as fetch_dex_data
 from src.processing.data_cleaning import main as clean_data
 from src.ingestion.load_to_db import load_data
 from src.utils.logger import get_logger
@@ -18,8 +19,12 @@ def run_pipeline():
     try:
         logger.info("Strating Crypto Data Pipeline")
 
-        logger.info("Fetching Data from API")
-        fetch_data()
+        logger.info("Fetching CoinGecko Data from API")
+        fetch_coinGecko_data()
+
+        logger.info("Fetching DEX Data from API")
+        fetch_dex_data()
+
         logger.info("Data ingestion Completed")
 
         logger.info("Cleaning Data")
