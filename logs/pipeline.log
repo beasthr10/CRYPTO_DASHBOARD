@@ -1,0 +1,7 @@
+2026-03-16 19:29:27,298 - crypto_pipeline - INFO - Strating Crypto Data Pipeline
+2026-03-16 19:29:27,298 - crypto_pipeline - INFO - Fetching Data from API
+2026-03-16 19:29:28,217 - crypto_pipeline - INFO - Data ingestion Completed
+2026-03-16 19:29:28,217 - crypto_pipeline - INFO - Cleaning Data
+2026-03-16 19:29:28,228 - crypto_pipeline - INFO - Data Cleaning Completed
+2026-03-16 19:29:28,228 - crypto_pipeline - INFO - Loading data to the data base
+2026-03-16 19:29:28,524 - crypto_pipeline - INFO - Data sucessfully updated to the data base
